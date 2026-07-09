@@ -1,0 +1,35 @@
+/* ========================================
+   App Layout Styles
+   ======================================== */
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Stats Grid - 3 columns on desktop */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Progress Grid - 3 columns: 2 for progress, 1 for controls */
+.progress-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+}
+
+@media (min-width: 1024px) {
+  .progress-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

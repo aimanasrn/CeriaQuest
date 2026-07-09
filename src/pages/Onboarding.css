@@ -1,0 +1,122 @@
+.onboarding-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px); /* Account for navbar and footer */
+  padding: 40px var(--space-margin-mobile);
+}
+
+.onboarding-card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  border: 2px solid var(--color-surface-variant);
+  width: 100%;
+  max-width: 600px;
+}
+
+.onboarding-card__header {
+  margin-bottom: 40px;
+}
+
+.onboarding-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  gap: 8px;
+}
+
+.step-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  border: 2px solid var(--color-surface-dim);
+  transition: all 0.3s ease;
+}
+
+.step-indicator--active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-fixed);
+}
+
+.step-connector {
+  width: 60px;
+  height: 4px;
+  background-color: var(--color-surface-variant);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.step-connector--active {
+  background-color: var(--color-primary);
+}
+
+.onboarding-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  color: var(--color-on-surface);
+  font-weight: 700;
+}
+
+.form-input {
+  padding: 16px;
+  border-radius: var(--radius-default);
+  border: 2px solid var(--color-surface-variant);
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: 0 0 0 4px var(--color-primary-fixed);
+}
+
+.onboarding-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.onboarding-btn {
+  padding: 16px;
+  border-radius: var(--radius-default);
+  flex: 1;
+}
+
+.onboarding-btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.onboarding-btn--secondary {
+  background-color: var(--color-surface-variant);
+  color: var(--color-on-surface-variant);
+  box-shadow: 0 6px 0 0 var(--color-surface-dim);
+}
+
+.onboarding-btn--secondary:active {
+  box-shadow: 0 0 0 0 var(--color-surface-dim);
+}

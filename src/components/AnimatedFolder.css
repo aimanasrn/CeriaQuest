@@ -1,0 +1,104 @@
+.folder-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px 40px; /* Extra padding top for content to pop out */
+  perspective: 1000px;
+}
+
+.folder {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+/* Back of the folder */
+.folder-back {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.folder-tab {
+  position: absolute;
+  top: -24px;
+  left: 16px;
+  width: 100px;
+  height: 32px;
+  background-color: var(--color-tertiary);
+  border-radius: 12px 12px 0 0;
+  filter: brightness(0.85); /* Slightly darker for depth */
+}
+
+.folder-back-body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-tertiary);
+  border-radius: 16px;
+  filter: brightness(0.85); /* Slightly darker for depth */
+  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Content inside the folder */
+.folder-content {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  margin-left: -60px; /* Half of width */
+  width: 120px;
+  height: 140px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  border-radius: 12px;
+  transform-origin: bottom center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--color-surface-container-highest);
+}
+
+/* Front of the folder */
+.folder-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.folder-front-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--color-tertiary) 0%, #b28a00 100%);
+  border-radius: 16px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.folder-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.folder-title {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,56 @@
+.world-progress {
+  grid-column: span 1;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  border: 2px solid var(--color-surface-variant);
+}
+
+@media (min-width: 1024px) {
+  .world-progress {
+    grid-column: span 2;
+  }
+}
+
+.world-progress__title {
+  color: var(--color-primary);
+  margin-bottom: 24px;
+}
+
+.world-progress__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.world-progress__item-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.world-progress__bar-track {
+  width: 100%;
+  background-color: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+  height: 24px;
+  border: 2px solid var(--color-surface-dim);
+  overflow: hidden;
+  position: relative;
+}
+
+.world-progress__bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  position: relative;
+  transition: width 1s ease-out;
+}
+
+.world-progress__bar-icon {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 14px;
+}

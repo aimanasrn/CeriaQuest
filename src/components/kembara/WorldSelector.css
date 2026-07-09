@@ -1,0 +1,147 @@
+.world-selector__header {
+  margin-bottom: 20px;
+}
+
+.world-selector__header h2 {
+  margin-bottom: 4px;
+}
+
+.world-selector__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+}
+
+@media (min-width: 640px) {
+  .world-selector__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .world-selector__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* World Card */
+.world-card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  border: 2px solid var(--color-surface-variant);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.world-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 0 var(--color-surface-variant);
+}
+
+.world-card:active:not(:disabled) {
+  transform: translateY(6px);
+  box-shadow: 0 0 0 0 var(--color-surface-variant);
+}
+
+.world-card--locked {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.world-card__lock-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(2px);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.world-card__icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.world-card:hover:not(:disabled) .world-card__icon-circle {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.world-card__name {
+  color: var(--color-on-surface);
+}
+
+.world-card__desc {
+  color: var(--color-on-surface-variant);
+  min-height: 32px;
+}
+
+.world-card__progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--color-surface-variant);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.world-card__progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+}
+
+.world-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+}
+
+.world-card__complete-badge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-primary);
+  background: var(--color-primary-fixed);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.world-card__play-hint {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: white;
+  padding: 10px;
+  border-radius: 0 0 calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px);
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

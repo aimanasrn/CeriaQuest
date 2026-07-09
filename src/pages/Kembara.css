@@ -1,0 +1,15 @@
+.kembara-page {
+  gap: var(--space-md);
+}
+
+.kembara-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-gutter);
+}
+
+@media (min-width: 1024px) {
+  .kembara-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
